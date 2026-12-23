@@ -928,7 +928,7 @@ struct MassLeaveServers;
 #[sunbird_sdk::plugin(
    grants: [discord_write, gateway],
    description: "Select multiple Discord servers and leave them all at once (EN/FR)",
-   version: "1.0.0",
+   version: "1.0.1",
    author: "Lazy-BOT19",
    min_sunbird: "2026.12.17.1452",
 )]

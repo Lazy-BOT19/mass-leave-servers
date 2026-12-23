@@ -28,8 +28,8 @@ impl Lang {
 
    pub const fn server_list_button(self) -> &'static str {
       match self {
-         Self::En => "Leave Servers",
-         Self::Fr => "Quitter serveurs",
+         Self::En => "Leave\nServers",
+         Self::Fr => "Quitter\nserveurs",
       }
    }
 
