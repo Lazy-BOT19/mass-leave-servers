@@ -764,7 +764,7 @@ async fn leave_single_guild(guild_id: u64, lang: Lang) -> LeaveOutcome {
          path:   path.clone(),
          body:   body.clone(),
       };
-      match send(&req).await {
+      match send(req).await {
          Ok(res) if (200..300).contains(&res.status) || res.status == 404 => {
             return LeaveOutcome::Left;
          },
@@ -816,9 +816,9 @@ async fn leave_selected() {
    if confirm_before_leave() {
       let names: Vec<&str> = targets.iter().map(|(_, n)| n.as_str()).collect();
       let picked = choose(
-         Some(&lang.confirm_title(targets.len())),
-         Some(&lang.confirm_message(&names)),
-         &[
+         Some(lang.confirm_title(targets.len())),
+         Some(lang.confirm_message(&names)),
+         vec![
             Choice {
                label:  lang.confirm_action(targets.len()),
                icon:   Some(Icon::Svg(DOOR_EXIT_SVG.to_owned())),
