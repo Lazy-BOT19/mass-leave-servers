@@ -6,7 +6,7 @@ use std::collections::{
    HashSet,
 };
 
-use sunbird::plugin::{
+use crate::sunbird::plugin::{
    discord,
    host::current_user,
    json::Value,
@@ -88,7 +88,7 @@ fn cell_text(cell: &Cell) -> Option<String> {
 fn cell_u64(cell: &Cell) -> Option<u64> {
    match cell {
       Cell::Integer(n) => u64::try_from(*n).ok(),
-      Cell::Real(n) if *n >= 0.0 => Some(*n as u64),
+      Cell::Real(n) => (*n >= 0.0 && n.is_finite()).then_some(*n as u64),
       Cell::Text(s) => plain_id(s),
       Cell::Blob(b) => String::from_utf8(b.clone()).ok().and_then(|s| plain_id(&s)),
       Cell::Null => None,
