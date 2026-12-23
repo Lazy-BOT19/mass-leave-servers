@@ -74,4 +74,4 @@ The packed and validated WebAssembly component is written to `dist/mass-leave-se
 
 ## License
 
-EUPL-1.2
+[EUPL-1.2](LICENSE)
